@@ -24,7 +24,7 @@
     ai: ['chilca', 'noche', 'lana', 'anil'],
   };
 
-  const LINK_ORDER = ['play', 'live', 'steam', 'trailer', 'itch', 'repo'];
+  const LINK_ORDER = ['play', 'live', 'steam', 'trailer', 'itch', 'gplay', 'repo'];
   const hasCover = p => (p.img || p.video ? 1 : 0);
   const imgsOf = p => (Array.isArray(p.img) ? p.img : p.img ? [p.img] : []);
   const imgUrl = src => (src.startsWith('http') ? src : `img/${src}.webp`);

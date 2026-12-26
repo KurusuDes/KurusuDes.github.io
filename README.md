@@ -42,8 +42,9 @@ All content lives in [`js/data.js`](js/data.js):
     - `frame`: an optional framed clip on the right, `{ video, poster, ratio, alt }`.
     - `char`: an optional cut-out character with transparency, `{ img, w, h, alt: { en, es } }`.
     - `play`: the "Play free" link. Leave it out when there is no public page (MoriMonchis).
+    - `gplay`: the Google Play link (also in `links.gplay`). Leave it out when the game is not on Android.
     - `trailer` (`{ en, es }`): the video for "Watch trailer". `watch` (`{ en, es }`) renames the button.
-    - `platforms`: any of `browser`, `windows`, `mobile`.
+    - `platforms`: any of `browser`, `windows`, `mobile` (mobile web), `android`.
     - `ribbons`: achievement ribbons, each `{ en, es }`. Only real facts.
     - `fine` (`{ en, es }`): an optional small line, like the Axie fan-game notice.
     - `shots`: the gameplay strip. Each `{ v, en, es }`, where `v` is the path without `.mp4` (the poster is `v + '.webp'`

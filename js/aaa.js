@@ -37,6 +37,7 @@
   const ICONS = {
     browser: '<path d="M3 5h18v14H3zM3 9h18" fill="none" stroke="currentColor" stroke-width="2"/>',
     windows: '<path d="M3 5l8-1.2v7.7H3zM12 3.6L21 2v9.5h-9zM3 12.5h8v7.7L3 19zM12 12.5h9V22l-9-1.6z"/>',
+    android: '<path d="M5 3l15 9-15 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     mobile: '<rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>',
   };
   const svg = (paths, vb = '0 0 24 24') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', vb); s.setAttribute('aria-hidden', 'true'); s.innerHTML = paths; return s; };
@@ -72,6 +73,7 @@
     const words = A.words.en.map((w, k) => h('li', {}, mask(tx({ en: w, es: A.words.es[k] }))));
     const cta = h('div', { class: 'cta reveal-fade' });
     if (A.play) cta.append(h('a', { class: 'btn btn--solid magnetic', href: A.play, ...ext(A.play), 'data-cursor': 'PLAY' }, h('span', { class: 'btn__in' }, ui('aaa.play'))));
+    if (A.gplay) cta.append(h('a', { class: 'btn btn--ghost magnetic', href: A.gplay, ...ext(A.gplay), 'data-cursor': 'GET' }, h('span', { class: 'btn__in' }, ui('aaa.gplay'))));
     if (A.trailer) cta.append(h('button', { class: `btn ${A.play ? 'btn--ghost' : 'btn--solid'} magnetic`, type: 'button', 'data-trailer-en': A.trailer.en, 'data-trailer-es': A.trailer.es, 'data-cursor': 'WATCH' },
       h('span', { class: 'btn__in' }, playIcon(), A.watch ? tx(A.watch) : ui('aaa.watch'))));
 
