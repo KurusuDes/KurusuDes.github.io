@@ -27,12 +27,6 @@
   --violet-hi: #e2cfff;
   --orchid: #ff7cc8;
 
-  /* Feeling Lucky? · sunset */
-  --sun: #ef8a4c;
-  --sun-hi: #ffd08a;
-  --rose: #e2507a;
-  --wine: #2a0f1e;
-
   /* MoriMonchis · deep teal and candy */
   --teal: #0f4c4a;
   --teal-deep: #082b2a;
@@ -406,17 +400,6 @@ h2 > .mask { padding-top: .2em; margin-top: -.2em; }
 .chapter--axie .stage__frame { width: min(34vw, 520px); rotate: -2deg; }
 .chapter--axie .ch-logo--img img { height: clamp(80px, 10vw, 150px); }
 
-/* Feeling Lucky? */
-.chapter--lucky .stage { background: var(--wine); --soft-tint: #e2507a; }
-.chapter--lucky { --accent: var(--sun-hi); --hook: var(--sun-hi); --hook-2: #ff9bb4; --btn: var(--sun-hi); --btn-ink: var(--wine); --ribbon: var(--rose); --ribbon-ink: #fff3e8; --frame: var(--wine); --frame-2: var(--sun-hi); --frame-3: var(--rose); }
-.chapter--lucky .stage__tint {
-  background:
-    linear-gradient(to top, var(--sun) 0%, rgba(239, 138, 76, .45) 14%, transparent 34%),
-    linear-gradient(to right, rgba(42, 15, 30, .95) 0%, rgba(42, 15, 30, .78) 42%, rgba(42, 15, 30, .1) 72%),
-    radial-gradient(80% 60% at 70% 20%, rgba(226, 80, 122, .35), transparent 70%);
-}
-.chapter--lucky .stage__frame { right: 6vw; top: 64%; width: min(30vw, 460px); rotate: 3deg; }
-.chapter--lucky .shots { background: linear-gradient(var(--sun), var(--rose)); }
 .ch-logo--img.ch-logo { margin: 4px 0 12px; }
 
 /* MoriMonchis */
@@ -612,7 +595,6 @@ h2 > .mask { padding-top: .2em; margin-top: -.2em; }
   .chapter--inf .stage__char { width: 54vw; margin: -30vw 4vw 0 auto; }
   .chapter--blob .stage__frame { width: 62vw; margin: 0 auto 0 var(--gutter); }
   .chapter--blob .stage__char { width: 30vw; margin: -40vw 6vw 10px auto; }
-  .chapter--lucky .stage__frame { top: auto; width: 62vw; margin-left: auto; margin-right: var(--gutter); }
   .chapter--blob .stage::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(248, 238, 216, .2), var(--cream) 50%); }
   .chapter--oth .stage__frame, .chapter--word .stage__frame { top: auto; width: 66vw; }
   .chapter--oth .hook, .chapter--word .hook, .hook { font-size: 17vw; }

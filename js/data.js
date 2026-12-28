@@ -35,7 +35,7 @@ window.PROJECTS = [
     ],
     tags: ['Unity', 'C#', 'Gameplay systems', 'Editor tools'],
     links: { steam: 'https://store.steampowered.com/app/1429880/Little_Sim_World/' },
-    aaa: { order: 9,
+    aaa: { order: 8,
       card: { imgs: ['img/lsw-00.webp', 'img/lsw-01.webp'], ribbon: { en: 'Shipped on Steam', es: 'Publicado en Steam' },
         kicker: { en: 'Contract work · Blue Gravity Studios', es: 'Trabajo por contrato · Blue Gravity Studios' } } },
     es: { title: 'Little Sim World', status: 'Publicado en Steam · contrato, 2023',
@@ -52,7 +52,7 @@ window.PROJECTS = [
     gallery: [{ src: 'video/morimonchis-growth.mp4', poster: 'video/morimonchis-growth.webp' }],
     tags: ['Unity 6', 'C#', 'UGS Cloud Save', 'NavMesh', 'ScriptableObjects'],
     links: {},
-    aaa: { order: 7, theme: 'mori', bg: '#0f4c4a', ink: '#f8eed8',
+    aaa: { order: 6, theme: 'mori', bg: '#0f4c4a', ink: '#f8eed8',
       kicker: { en: 'Creature breeder', es: 'Criador de criaturas' },
       logo: { text: 'MoriMonchis' },
       hook: ['EVERY PART', 'IS INHERITED'],
@@ -174,7 +174,7 @@ window.PROJECTS = [
     tags: ['JavaScript', 'Three.js', 'PeerJS · WebRTC', 'Bots'],
     links: { play: 'https://kurusudes.github.io/CatanTestFriendos/',
              repo: 'https://github.com/KurusuDes/CatanTestFriendos' },
-    aaa: { order: 8,
+    aaa: { order: 7,
       now: { img: 'media/now-katan.webp', at: [['browser', 'https://kurusudes.github.io/CatanTestFriendos/']] },
       card: { video: 'media/more-katan.mp4', poster: 'media/more-katan.webp',
         kicker: { en: 'Settlers in the browser · online with friends', es: 'Colonos en el navegador · online con amigos' } } },
@@ -290,39 +290,6 @@ window.PROJECTS = [
     en: { title: 'Inflation! Co-op Idle RPG', status: 'On Google Play and itch',
       text: 'A co-op RPG where the numbers never stop growing: one won fight pays out billions of EXP and hits reach the millions. You pick a character and friends join with a room code for short expeditions across six rings and 54 biomes, with 46 bosses on every map and a level 50,000 dragon you can face alone or as a team. Exalted bosses, tougher than the rest, now turn up in solo games too. All the art is new pixel art. It runs in the browser, on Windows and on Android, with a ranking of the highest level reached.',
       role: 'Solo project, design and code, taken from a TypeScript web demo to Unity. The hard part: porting the simulation to pure C#, with no Unity in it, so it gives the same numbers as the web bit for bit, checked against vectors dumped from the web and covered by more than 270 tests, with co-op over Netcode on UGS Sessions and Relay.' } },
-
-  { id: 'feelinglucky', pillar: 'games', year: '2026', img: 'feeling-lucky',
-    video: { loop: 'feeling-lucky-loop' },
-    gallery: [{ src: 'video/feeling-lucky-intro.mp4', poster: 'video/feeling-lucky-intro.webp' },
-      { src: 'video/feeling-lucky-aim.mp4', poster: 'video/feeling-lucky-aim.webp' },
-      { src: 'video/feeling-lucky-push.mp4', poster: 'video/feeling-lucky-push.webp' },
-      { src: 'video/feeling-lucky-shot.mp4', poster: 'video/feeling-lucky-shot.webp' }],
-    tags: ['Unity 6', 'C#', 'WebGL', 'UGS Leaderboards', 'Cinemachine', 'Feel'],
-    links: {}, // en borrador en itch desde el 04/12/2026: sin enlace público
-    aaa: { order: 6, theme: 'lucky', bg: '#ef8a4c', ink: '#2a0f1e',
-      kicker: { en: 'Push-your-luck shooter', es: 'Disparo a la suerte' },
-      logo: { img: 'media/lucky-logo.webp', w: 762, h: 157, alt: 'Feeling Lucky?' },
-      hook: ['PUSH', 'YOUR LUCK'],
-      words: { en: ['ONE SNIPER', 'ONE DIE', 'ONE KAIJU'], es: ['UN FRANCOTIRADOR', 'UN DADO', 'UN KAIJU'] },
-      back: { video: 'media/lucky-bg.mp4', poster: 'media/lucky-bg.webp', soft: true },
-      frame: { video: 'media/lucky-birthday.mp4', poster: 'media/lucky-birthday.webp', ratio: '16 / 9',
-        alt: { en: 'Your birthday gives you a lucky number', es: 'Tu cumpleaños te da un número de la suerte' } },
-      trailer: { en: 'video/feeling-lucky-loop.mp4', es: 'video/feeling-lucky-loop.mp4' },
-      watch: { en: 'Watch gameplay', es: 'Ver gameplay' },
-      platforms: ['browser'],
-      ribbons: [{ en: 'Official 2026 Unity Game Jam', es: 'Official 2026 Unity Game Jam' }],
-      shots: [
-        { v: 'video/feeling-lucky-intro', en: 'A kaiju walks in', es: 'Llega un kaiju' },
-        { v: 'media/lucky-birthday', en: 'Your birthday, your number', es: 'Tu cumpleaños, tu número' },
-        { v: 'video/feeling-lucky-aim', en: 'Aim for a weak spot', es: 'Apunta a un punto débil' },
-        { v: 'video/feeling-lucky-push', en: 'Secure or push', es: 'Asegura o arriesga' },
-        { v: 'media/more-lucky', poster: 'media/more-lucky-still.webp', en: 'Follow the bullet', es: 'Sigue la bala' }] },
-    es: { title: 'Feeling Lucky?', status: 'Game jam',
-      text: 'Hecho para la Official 2026 Unity Game Jam (tema «Lucky Number»): un francotirador mágico, un dado de nueve caras y un kaiju que avanza hacia un pueblo entre montañas. Tu cumpleaños te da un número de la suerte; tras cada tirada aseguras el daño o te arriesgas a duplicarlo, y una mala cara rompe el disparo.',
-      role: 'Proyecto en solitario, del documento de diseño a la entrega en unas 10 horas. Lo difícil: las reglas del combate en C# puro, sin Unity, con 203 tests y un simulador para equilibrar cuánto se arriesga al empujar la suerte, y un disparo cinemático que sigue la bala por el pueblo hasta el kaiju, en WebGL.' },
-    en: { title: 'Feeling Lucky?', status: 'Game jam',
-      text: 'Made for the Official 2026 Unity Game Jam (theme: “Lucky Number”): one magic sniper, one nine-sided die and a kaiju walking toward a town between the mountains. Your birthday gives you a lucky number; after every roll you secure the damage or push your luck to double it, and one bad face breaks the shot.',
-      role: 'Solo project, from design doc to submission in about 10 hours. The hard part: the combat rules in pure C#, with no Unity in it, covered by 203 tests and a simulator to balance how risky a push is, plus a cinematic shot that follows the bullet over the town into the kaiju, in WebGL.' } },
 
   { id: 'apocalipto', pillar: 'games', lab: true, year: '2026', img: null, motif: 'tower',
     tags: ['Unity 6 URP', 'Cloud Code', 'Cloud Save', 'Odin'],
@@ -522,7 +489,7 @@ window.TROPHIES = [
 ];
 
 // Press kit descargable de la sección Studio (logos, capturas y fact sheet).
-window.PRESSKIT = { href: 'media/teaparty-presskit.zip', size: '6.9 MB' };
+window.PRESSKIT = { href: 'media/teaparty-presskit.zip', size: '6.6 MB' };
 
 // CV en PDF dentro de cv/. Vacío: el botón no se muestra en la portada ni en el pie.
 window.CV = '';

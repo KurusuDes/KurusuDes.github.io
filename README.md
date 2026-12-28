@@ -29,7 +29,7 @@ All content lives in [`js/data.js`](js/data.js):
   - The front page shows `text`, `role` and `tags` under each chapter and card ("What it is" / "My part").
   - `aaa`: what the front page needs for this game. Without it, the game only shows on `classic.html`.
     - `order`: position on the front page. Games with a `theme` get a chapter; the rest become a big card under "More games".
-    - `theme`: `inf`, `oth`, `blob`, `word`, `axie`, `lucky` or `mori`. Picks the chapter's layout and accent colours in `css/aaa.css`.
+    - `theme`: `inf`, `oth`, `blob`, `word`, `axie` or `mori`. Picks the chapter's layout and accent colours in `css/aaa.css`.
       A new game needs a new `.chapter--<theme>` block there.
     - `bg` / `ink`: the page colour and text colour while the chapter is on screen.
     - `kicker` (`{ en, es }`): the small line after "Chapter 0N".
