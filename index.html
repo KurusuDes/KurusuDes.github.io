@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan Neyra · TeaParty Game Studio</title>
-<meta name="description" content="Juan Neyra, game developer at TeaParty Game Studio: Inflation!, Blobvarium, Axie Darkness Arise, Wordbastion, One Thousand Heroes and MoriMonchis. Real gameplay, most of it free in your browser.">
+<meta name="description" content="Juan Neyra, game developer at TeaParty Game Studio: Inflation!, One Thousand Heroes, Blobvarium, Wordbastion, Axie Darkness Arise and Katanittes. Six games to play free today, in the browser, on Windows and on Google Play.">
 <link rel="canonical" href="https://kurusudes.github.io/">
 <meta property="og:title" content="Juan Neyra · TeaParty Game Studio">
-<meta property="og:description" content="Game developer at TeaParty Game Studio. Inflation!, Blobvarium, Axie Darkness Arise, Feeling Lucky? and MoriMonchis.">
+<meta property="og:description" content="Game developer at TeaParty Game Studio. Six games to play free today: Inflation!, One Thousand Heroes, Blobvarium, Wordbastion, Axie Darkness Arise and Katanittes.">
 <meta property="og:image" content="https://kurusudes.github.io/media/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -53,9 +53,11 @@
     <img src="media/favicon-48.png" alt="" width="34" height="34"><span class="pixel">TeaParty</span>
   </a>
   <nav class="nav__links" aria-label="Sections">
+    <a class="nav__keep" href="#play" data-i18n="aaa.nav.play">Play</a>
     <a href="#games" data-i18n="aaa.nav.games">Games</a>
     <a href="#brands" data-i18n="aaa.nav.brands">Brands</a>
     <a href="#studio" data-i18n="aaa.nav.studio">Studio</a>
+    <a class="nav__keep" href="#contact" data-i18n="aaa.nav.contact">Contact</a>
   </nav>
   <div class="nav__tools">
     <button class="nav__sound" type="button" aria-pressed="false" aria-label="Sound off">
@@ -76,18 +78,22 @@
       <p class="kicker pixel reveal-fade" data-i18n="aaa.hero.kicker">Portfolio · 2026</p>
       <h1 class="hero__title shine"><span class="mask"><span>JUAN NEYRA</span></span></h1>
       <p class="hero__sub"><span class="mask"><span><span data-i18n="aaa.hero.role">GAME DEVELOPER</span> <i>·</i> TEAPARTY GAME STUDIO</span></span></p>
+      <p class="hero__meta pixel reveal-fade" data-i18n="aaa.hero.meta">Unity / C# · Lima, Peru (UTC-5)</p>
       <div class="hero__cta reveal-fade">
         <button class="btn btn--solid magnetic" type="button" data-reel-open data-cursor="WATCH"><span class="btn__in"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span data-i18n="aaa.hero.reel">Watch reel</span></span></button>
-        <a class="btn btn--ghost magnetic" href="#games"><span class="btn__in" data-i18n="aaa.hero.games">See the games</span></a>
+        <a class="btn btn--ghost magnetic" href="#play"><span class="btn__in" data-i18n="aaa.hero.games">Play 6 games now</span></a>
       </div>
     </div>
-    <a class="scroll-cue pixel" href="#games"><span data-i18n="aaa.hero.scroll">Scroll</span><i></i></a>
+    <a class="scroll-cue pixel" href="#play"><span data-i18n="aaa.hero.scroll">Scroll</span><i></i></a>
     <canvas class="weave" aria-hidden="true"></canvas>
     <div class="weave-card" aria-hidden="true">
       <p class="pixel weave-card__num"></p>
       <p class="weave-card__title"></p>
     </div>
   </section>
+
+  <!-- PLAY NOW: every game with an `aaa.now` block in js/data.js, one direct link per platform -->
+  <section class="now" id="play" data-bg="#0b0c14" data-ink="#f8eed8"></section>
 
   <!-- CHAPTERS: one per game with an `aaa` block in js/data.js -->
   <div id="games" class="chapters"></div>
@@ -105,7 +111,7 @@
     <li><a class="btn btn--ghost magnetic" href="https://teapartygamestudio.itch.io" target="_blank" rel="noopener"><span class="btn__in">itch.io</span></a></li>
     <li><a class="btn btn--ghost magnetic" href="https://github.com/KurusuDes" target="_blank" rel="noopener"><span class="btn__in">GitHub</span></a></li>
   </ul>
-  <p class="footer__fine pixel"><span data-i18n="aaa.footer.fine">© 2026 Juan Neyra · TeaParty Game Studio (Tea Party E.I.R.L.) · All footage is real gameplay</span> · <a href="classic.html" data-i18n="aaa.footer.classic">Classic version</a></p>
+  <p class="footer__fine pixel"><span data-i18n="aaa.footer.fine">© 2026 Juan Neyra · TeaParty Game Studio (Tea Party E.I.R.L.) · All footage is captured in the games</span> · <a href="classic.html" data-i18n="aaa.footer.classic">Classic version</a></p>
 </footer>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden>

@@ -26,9 +26,10 @@ All content lives in [`js/data.js`](js/data.js):
   - `lab: true`: a prototype with no footage yet. It goes into the collapsed "Lab / In progress" list at the end of its section instead of getting a full card.
   - `featured: true`: the card spans two columns.
   - `links`: `play`, `live`, `steam`, `itch`, `repo`. With none of them public, the card says "Private code".
+  - The front page shows `text`, `role` and `tags` under each chapter and card ("What it is" / "My part").
   - `aaa`: what the front page needs for this game. Without it, the game only shows on `classic.html`.
     - `order`: position on the front page. Games with a `theme` get a chapter; the rest become a big card under "More games".
-    - `theme`: `inf`, `blob`, `axie`, `lucky` or `mori`. Picks the chapter's layout and accent colours in `css/aaa.css`.
+    - `theme`: `inf`, `oth`, `blob`, `word`, `axie`, `lucky` or `mori`. Picks the chapter's layout and accent colours in `css/aaa.css`.
       A new game needs a new `.chapter--<theme>` block there.
     - `bg` / `ink`: the page colour and text colour while the chapter is on screen.
     - `kicker` (`{ en, es }`): the small line after "Chapter 0N".
@@ -42,16 +43,19 @@ All content lives in [`js/data.js`](js/data.js):
     - `frame`: an optional framed clip on the right, `{ video, poster, ratio, alt }`.
     - `char`: an optional cut-out character with transparency, `{ img, w, h, alt: { en, es } }`.
     - `play`: the "Play free" link. Leave it out when there is no public page (MoriMonchis).
+    - `now` (`{ img, at }`): puts the game in the "play now" list under the hero. `img` is a 560×350 WebP and `at` lists the
+      direct links as `[platform, url]`, with `browser`, `windows` or `gplay`. The number of games in the hero, the loom card
+      and the section title comes from this list; keep the "Playable today" trophy in step.
     - `gplay`: the Google Play link (also in `links.gplay`). Leave it out when the game is not on Android.
     - `trailer` (`{ en, es }`): the video for "Watch trailer". `watch` (`{ en, es }`) renames the button.
     - `platforms`: any of `browser`, `windows`, `mobile` (mobile web), `android`.
     - `ribbons`: achievement ribbons, each `{ en, es }`. Only real facts.
     - `fine` (`{ en, es }`): an optional small line, like the Axie fan-game notice.
     - `shots`: the gameplay strip. Each `{ v, en, es }`, where `v` is the path without `.mp4` (the poster is `v + '.webp'`
-      unless `poster` says otherwise). `wide` / `tallish` change the shape; `tall: true` on the block uses portrait cards.
+      unless `poster` says otherwise). `{ img, en, es }` shows a still instead. `wide` / `tallish` change the shape; `tall: true` on the block uses portrait cards.
     - `card` (games without `theme`): `{ video, poster }` or `{ imgs: [2] }`, plus `kicker` and an optional `ribbon`.
 - `TROPHIES`: the trophy wall. `n` counts up when it appears (`suffix` and `sup` add "+", "k" or "th");
-  `word` shows a word instead of a number. Real numbers only.
+  `word` shows a word instead of a number (`long: true` for a smaller size). Real numbers only.
 - `SOCIALS`: the studio's social accounts, shown in the Studio section.
 - `PRESSKIT`: the press kit zip (`media/teaparty-presskit.zip`) and its size, for the download button.
 - `AI_BLOCK`: the local AI section. Each workflow is a node diagram: `[step, tool, output]`.

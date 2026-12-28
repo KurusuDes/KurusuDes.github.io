@@ -24,7 +24,9 @@
   /* ---------- language: English by default, same `lang` key as the classic site ---------- */
   let lang = 'en';
   try { lang = localStorage.getItem('lang') === 'es' ? 'es' : 'en'; } catch (e) {}
-  const t = k => (UI[lang] && UI[lang][k]) || UI.en[k] || k;
+  const playable = PROJECTS.filter(p => p.aaa && p.aaa.now).sort((a, b) => a.aaa.order - b.aaa.order);
+  // {n} in a UI string is the number of games with an `aaa.now` block
+  const t = k => ((UI[lang] && UI[lang][k]) || UI.en[k] || k).replace('{n}', playable.length);
   const pick = o => (o && typeof o === 'object' ? (o[lang] ?? o.en) : o);
   // a span that follows the language: from a UI key or from an { en, es } object
   const ui = (k, tag = 'span', attrs = {}) => h(tag, { ...attrs, 'data-i18n': k, text: t(k) });
@@ -50,6 +52,27 @@
   const games = PROJECTS.filter(p => p.aaa).sort((a, b) => a.aaa.order - b.aaa.order);
   const chapters = games.filter(p => p.aaa.theme);
   const cards = games.filter(p => !p.aaa.theme);
+
+  // what the game is and what Juan did: the same texts as the classic site
+  const about = p => h('div', { class: 'about' },
+    h('div', {}, ui('aaa.about.what', 'h3', { class: 'pixel' }), tx({ en: p.en.text, es: p.es.text }, 'p')),
+    p.en.role ? h('div', {}, ui('aaa.about.role', 'h3', { class: 'pixel' }), tx({ en: p.en.role, es: p.es.role }, 'p')) : null,
+    h('ul', { class: 'about__tags pixel' }, p.tags.map(g => h('li', { text: g }))));
+
+  // "play now": every playable game with a direct link per platform
+  function playNow() {
+    $('#play').append(
+      ui('aaa.now.kicker', 'p', { class: 'pixel now__kicker reveal-fade' }),
+      h('h2', { class: 'now__title' }, mask(ui('aaa.now.title'))),
+      h('ul', { class: 'now__grid' }, playable.map(p => h('li', { class: 'now__item' },
+        h('a', { class: 'now__img', href: '#' + (p.aaa.theme ? p.id : 'more'), tabindex: '-1', 'aria-hidden': 'true' }, h('img', { src: p.aaa.now.img, alt: '', width: 560, height: 350, loading: 'lazy' })),
+        h('div', { class: 'now__txt' },
+          h('b', { text: p.en.title.replace(/ Co-op Idle RPG$/, '') }),
+          tx((p.aaa.card || p.aaa).kicker, 'span', { class: 'pixel' }),
+          h('span', { class: 'now__links' }, p.aaa.now.at.map(([k, href]) =>
+            h('a', { href, ...ext(href), 'aria-label': `${p.en.title}: ${t(k === 'gplay' ? 'aaa.gplay' : 'aaa.pf.' + k)}` },
+              svg(ICONS[k === 'gplay' ? 'android' : k]), ui(k === 'gplay' ? 'aaa.gplay' : 'aaa.pf.' + k)))))))));
+  }
 
   function chapter(p, i) {
     const A = p.aaa;
@@ -92,11 +115,12 @@
       h('div', { class: 'shots__head' }, ui('aaa.shots', 'p', { class: 'pixel' }), ui('aaa.shots.hint', 'p', { class: 'shots__hint pixel' })),
       h('ul', { class: `shots__track${A.tall ? ' shots__track--tall' : ''}` }, A.shots.map(s =>
         h('li', { class: `shot${s.wide ? ' shot--wide' : ''}${s.tallish ? ' shot--tall' : ''}` },
-          vid(s.v + '.mp4', s.poster || s.v + '.webp', { 'data-cursor': 'PLAY', 'aria-label': pick(s) }),
+          s.img ? h('img', { src: s.img, alt: pick(s), loading: 'lazy', 'data-alt-en': s.en, 'data-alt-es': s.es })
+            : vid(s.v + '.mp4', s.poster || s.v + '.webp', { 'data-cursor': 'PLAY', 'aria-label': pick(s) }),
           tx({ en: s.en, es: s.es }, 'p')))));
 
     return h('section', { class: `chapter chapter--${A.theme}`, id: p.id, 'data-bg': A.bg, 'data-ink': A.ink,
-      'data-title': p.en.title.replace(/ Co-op Idle RPG$/, ''), 'data-n': n, 'aria-label': p.en.title }, stage, shots);
+      'data-title': p.en.title.replace(/ Co-op Idle RPG$/, ''), 'data-n': n, 'aria-label': p.en.title }, stage, about(p), shots);
   }
 
   function moreGames() {
@@ -117,7 +141,7 @@
         return h('li', { class: 'game' },
           h('a', { class: 'game__hit', href, ...ext(href), 'data-cursor': p.links.steam ? 'VIEW' : 'PLAY', 'aria-label': L.title }, media),
           C.ribbon ? tx(C.ribbon, 'span', { class: 'game__ribbon pixel' }) : null,
-          h('span', { class: 'game__meta' }, tx(C.kicker, 'span', { class: 'pixel' }), h('b', { text: p.en.title }), buttons));
+          h('span', { class: 'game__meta' }, tx(C.kicker, 'span', { class: 'pixel' }), h('b', { text: p.en.title }), buttons), about(p));
       })),
       lab.length ? h('p', { class: 'more__lab pixel' }, ui('aaa.more.lab'), ': ', lab.map(p => tx({ en: p.en.title, es: p.es.title })).flatMap((el, k) => (k ? [' · ', el] : [el]))) : null);
   }
@@ -130,13 +154,13 @@
       h('ul', { class: 'trophies__grid' },
         TROPHIES.map(tr => h('li', { class: `trophy${tr.word ? ' trophy--word' : ''}` },
           tr.word
-            ? h('b', { class: 'trophy__num trophy__num--word' }, tx(tr.word))
+            ? h('b', { class: 'trophy__num trophy__num--word' + (tr.long ? ' trophy__num--long' : '') }, tx(tr.word))
             : h('b', { class: 'trophy__num' }, h('span', { 'data-count': tr.n, text: tr.n }), tr.suffix || '', tr.sup ? tx(tr.sup, 'sup') : null),
           tx(tr.label, 'span', { class: 'trophy__label' }),
           tx(tr.src, 'span', { class: 'trophy__src pixel' }))),
         h('li', { class: 'trophy trophy--link' },
-          h('a', { href: 'https://teapartygamestudio.itch.io', target: '_blank', rel: 'noopener', class: 'magnetic' },
-            h('span', { class: 'btn__in' }, ui('aaa.trophies.more'), ' ↗')))));
+          h('a', { href: '#play', class: 'magnetic' },
+            h('span', { class: 'btn__in' }, ui('aaa.trophies.more'), ' ↑')))));
   }
 
   function brands() {
@@ -185,7 +209,7 @@
           h('a', { class: 'btn btn--solid magnetic', href: PRESSKIT.href, download: 'teaparty-presskit.zip' },
             h('span', { class: 'btn__in' }, svg('<path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'), ui('aaa.studio.press'))),
           h('span', { class: 'studio__press-note' }, ui('aaa.studio.press.note'), ` · ZIP · ${PRESSKIT.size}`)),
-        h('div', { class: 'studio__links reveal-fade' },
+        h('div', { class: 'studio__links reveal-fade', id: 'contact' },
           h('div', {}, ui('aaa.studio.contact', 'h3', { class: 'pixel studio__h' }),
             h('ul', {}, CONTACT.filter(c => c.href).map(c => h('li', {}, h('a', { href: c.href, ...ext(c.href), rel: 'noopener me' },
               c.href.startsWith('mailto:') ? c.href.slice(7) : c.label, c.href.startsWith('mailto:') ? '' : ' ↗'))))),
@@ -195,10 +219,9 @@
   }
 
   $('#games').append(...chapters.map(chapter));
-  moreGames(); trophies(); brands(); studio();
-  const first = chapters[0];
-  $('.weave-card__num').append(ui('aaa.chapter'), ' 01');
-  $('.weave-card__title').textContent = first.en.title.replace(/ Co-op Idle RPG$/, '');
+  playNow(); moreGames(); trophies(); brands(); studio();
+  $('.weave-card__num').append(ui('aaa.now.today'));
+  $('.weave-card__title').append(ui('aaa.now.count'));
 
   /* ---------- language toggle ---------- */
   function applyLang() {
@@ -567,7 +590,7 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
       const target = a && $(a.getAttribute('href'));
-      if (target) { e.preventDefault(); lenis.scrollTo(target, { duration: 1.6, offset: target.id === 'top' ? 0 : -1 }); }
+      if (target) { e.preventDefault(); lenis.scrollTo(target, { duration: 1.6, offset: target.id === 'top' ? 0 : target.id === 'contact' ? -80 : -1 }); }
     });
   }
 
@@ -589,9 +612,9 @@
   // hero waits for the intro to lift
   afterIntro(() => reveal($('.hero__content'), .1));
 
-  [...$$('.stage__copy'), ...$$('.more, .trophies, .brands__head, .brands__cols, .studio, .footer')].forEach(el =>
+  [...$$('.stage__copy'), ...$$('.now, .more, .trophies, .brands__head, .brands__cols, .studio, .footer')].forEach(el =>
     ScrollTrigger.create({ trigger: el, start: 'top 75%', once: true, onEnter: () => reveal(el) }));
-  $$('.shot, .game, .brand, .exp li').forEach(el => gsap.fromTo(el, { opacity: 0, y: reduced ? 0 : 50 }, {
+  $$('.shot, .now__item, .about, .game, .brand, .exp li').forEach(el => gsap.fromTo(el, { opacity: 0, y: reduced ? 0 : 50 }, {
     opacity: 1, y: 0, duration: 1, ease: 'power3.out',
     scrollTrigger: { trigger: el, start: 'top 94%', once: true },
   }));
@@ -621,7 +644,7 @@
 
   const mm = gsap.matchMedia();
 
-  // desktop: the hero holds while the loom weaves it shut, then the cloth rises with the page and chapter 01 is under it
+  // desktop: the hero holds while the loom weaves it shut, then the cloth rises with the page and the list of playable games is under it
   mm.add('(min-width: 900px)', () => {
     const tl = gsap.timeline({
       scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=150%', pin: true, scrub: 0.6, anticipatePin: 1, refreshPriority: 20 },
