@@ -168,10 +168,10 @@
     const web = PROJECTS.filter(p => p.pillar === 'web');
     const thumb = p => (p.img ? `img/${p.img}.webp` : p.video ? `video/${p.video.loop}.webp` : null);
     const row = (href, img, title, sub, line) => h('li', { class: 'brand' },
-      h('a', { href, ...ext(href) },
+      h(href ? 'a' : 'div', href ? { href, ...ext(href) } : { class: 'brand__still' },
         img ? h('img', { class: 'brand__img', src: img, alt: '', loading: 'lazy', width: 160, height: 100 }) : h('span', { class: 'brand__img brand__img--none', 'aria-hidden': 'true' }),
         h('span', { class: 'brand__txt' }, h('b', {}, title, ' ', sub), line),
-        h('span', { class: 'brand__go', 'aria-hidden': 'true', text: '↗' })));
+        href ? h('span', { class: 'brand__go', 'aria-hidden': 'true', text: '↗' }) : null));
     sec.append(
       h('div', { class: 'brands__head' },
         ui('aaa.brands.kicker', 'p', { class: 'pixel brands__kicker' }),

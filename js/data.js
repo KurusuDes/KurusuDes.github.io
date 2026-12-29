@@ -348,7 +348,7 @@ window.PROJECTS = [
 
   { id: 'recupera', pillar: 'web', year: '2026', img: 'recupera',
     tags: ['HTML/CSS', 'JavaScript', 'Shop'],
-    links: { live: 'https://kurusudes.github.io/myautomatedjr-demos/recupera-tricologia/' },
+    links: {},
     es: { title: 'Recupera', status: 'Propuesta',
       text: 'Propuesta para un centro de tricología: test gratuito, explicación del diagnóstico capilar con IA, recorrido del tratamiento y tienda, pensada para el móvil.' },
     en: { title: 'Recupera', status: 'Proposal',

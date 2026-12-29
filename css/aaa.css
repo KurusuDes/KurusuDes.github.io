@@ -494,7 +494,7 @@ h2 > .mask { padding-top: .2em; margin-top: -.2em; }
 .brands__lead { max-width: 62ch; font-size: clamp(17px, 1.3vw, 20px); opacity: .85; }
 .brands__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 48px); margin-top: clamp(36px, 6vh, 64px); }
 .brands__col h3 { font-size: 20px; color: var(--maiz); padding-bottom: 10px; border-bottom: 1px solid rgba(248, 238, 216, .2); }
-.brand a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(248, 238, 216, .12); text-decoration: none; }
+.brand a, .brand__still { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(248, 238, 216, .12); text-decoration: none; }
 .brand__img { width: 84px; height: 52px; object-fit: cover; border-radius: 4px; background: var(--navy); filter: saturate(.8); transition: filter .4s; }
 .brand__img--none { width: 0; }
 .brand a:hover .brand__img { filter: none; }
